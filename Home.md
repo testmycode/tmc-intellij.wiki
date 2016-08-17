@@ -2,7 +2,7 @@ Welcome to the IntelliJ TMC plugin wiki!
 
 To install the plugin, go to `File` -> `Settings` -> `Plugins` And click `Browser repositories` at the bottom. Then search for `tmc`, and you'll find `TMC Plugin for IntelliJ`. Click `Install`, wait a bit while it downloads and installs it, and restart the IDE by pressing the `Restart IntelliJ IDEA` button or at your own leisure later. 
 
-After having restarted IntelliJ, the plugin should be active. You'll find the TMC menu at the top bar.
+After having restarted IntelliJ, the plugin should be active. You'll find the TMC menu at the top bar. Be sure to set your username, password and server correctly. For example if you're doing the MOOC courses, the server is `https://tmc.mooc.fi/mooc` and if you're doing the Helsinki University courses, the server is `https://tmc.mooc.fi`.
 
 A couple of **important** notes:
 - When you open an exercise through the project view, note that IntelliJ needs to import it as an IDEA project first. You can click through the windows and let the default settings do their job.
