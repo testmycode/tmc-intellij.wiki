@@ -66,3 +66,6 @@ Luokat, jotka huolehtivat projektinäkymän (lista TMC-projekteista) luomisesta 
 
 ### fi.helsinki.cs.tmc.ui.settings
 Luokat, jotka huolehtivat TMC settings -ikkunasta.
+
+### fi.helsinki.cs.tmc.ui.submissionresult
+Luokat, jotka huolehtivat tehtävän palvelimelle palauttamisen palautteesta käyttäjälle (oikein/väärin yms.)
