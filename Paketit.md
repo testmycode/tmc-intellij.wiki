@@ -65,7 +65,10 @@ Luokat, jotka huolehtivat TMC:n pastebin-toiminnallisuudesta.
 Luokat, jotka huolehtivat projektinäkymän (lista TMC-projekteista) luomisesta ja päivittämisestä.
 
 ### fi.helsinki.cs.tmc.ui.settings
-Luokat, jotka huolehtivat TMC settings -ikkunasta.
+Luokat, jotka huolehtivat TMC settings -käyttöliittymäikkunasta.
 
 ### fi.helsinki.cs.tmc.ui.submissionresult
-Luokat, jotka huolehtivat tehtävän palvelimelle palauttamisen palautteesta käyttäjälle (oikein/väärin yms.)
+Luokat, jotka huolehtivat tehtävän palvelimelle palauttamisen jälkeen palautteen antamisesta käyttäjälle (oikein/väärin yms.).
+
+### fi.helsinki.cs.tmc.ui.testresults
+Luokat, jotka huolehtivat testipalautteen antamisesta käyttäjälle.
