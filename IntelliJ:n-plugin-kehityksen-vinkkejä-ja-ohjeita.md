@@ -20,3 +20,8 @@ Tällä hetkellä pluginin versio on kolmessa paikassa tiedossa:
 `plugin.xml`-tiedosto (`tmc-plugin-intellij/resources/META-INF/`-hakemisto)
 
 `plugin.xml`-tiedostossa määritelty versio on se, mikä näkyy käyttäjälle. SettingsTmc:n on se, mikä lähetetään TMC:lle tehtäviä tehdessä. Ainakin nämä kaksi kannattaa pitää ajan tasalla.
+
+### plugin.xml-tiedosto ja sen rakenne
+Tänne laitetaan kaikki halutut pluginin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne.
+
+Tiedostossa myös määritetään se, mitä käyttäjälle näkyy kun pluginia ladataan tai sen tietoja katsotaan plugins-asetuksista.
