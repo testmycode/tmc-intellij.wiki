@@ -25,3 +25,10 @@ Tällä hetkellä pluginin versio on kolmessa paikassa tiedossa:
 Tänne laitetaan kaikki halutut pluginin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne.
 
 Tiedostossa myös määritetään se, mitä käyttäjälle näkyy kun pluginia ladataan tai sen tietoja katsotaan plugins-asetuksista.
+
+### Projektikansion rakenne
+Projektin juuressa on perinteiset projektin tiedostot (.gitignoret, READMEt yms.), mutta näiden lisäksi on muutama IntelliJ:n oma juttu:
+
+`out`-hakemisto: Tämä on gitissä ignoroitu, mutta paikallisesti jos projektin buildaa, tänne menee kompiloitu lähdekoodi.
+
+`.idea`-hakemisto: Täällä on IntelliJ:n asetukset, plugin-projektin vaatimat riippuvuudet (jos Maveniin lisätään jotakin, niin IntelliJ lisää ne tänne automaattisesti).
