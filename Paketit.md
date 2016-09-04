@@ -34,6 +34,10 @@ Paketti sisältää luokkia, jotka varmistavat että tietyistä käytetyistä lu
 Sisältää luokat, jotka huolehtivat projektien importtaamisesta IDEA-projekteiksi oikein,
 että projektin ajaminen onnistuu avaamisen jälkeen. Kahden keskeisen luokan koodi on otettu IntelliJ:n lähdekoodista, mutta aavistuksen modattuna niin että projektien avaaminen projektinäkymän kautta olisi mahdollisimman yksinkertaista. Alun perin luokat toimivat vain “wizardin” kanssa. 
 
+##### Pari pientä mahdollista ongelmaa:
+- Windowsilla tulee “parent does not exist error”, mutta ei näyttäisi haittaavan toimintaa.
+- Harvinainen .idea does not exist bugi missä jostain syystä importtaus ei toimi. Ehdotettu ratkaisu on, että importtaus tapahtuu aina kun on nbproject kansio.
+
 ### fi.helsinki.cs.tmc.runners
 
 Luokkia, jotka sisältävät toiminnallisuuden TMC-projektin pääluokan valitsemiseen ja projektin ajamiseen.
