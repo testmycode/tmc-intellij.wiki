@@ -1,8 +1,21 @@
+### Plugin muilla JetBrainsin IDE:illä
+
+Jotta samaa pluginia voi testata muilla IDE:illä, täytyy moduulin SDK asettaa siksi, jolle sitä halutaan siirtää. SDK:n muuttaminen tapahtuu menemällä File --> Project Structure --> Modules --> tmc-plugin-intellij --> Dependencies ja valitsemalla Module SDK kenttään oikea SDK. SDK valitaan luomalla uusi SDK new painikkeella ja sitten navigoimalla IDE:n asennuskansioon ja valitsemalla se. Tämän jälkeen kaikki toiminnallisuus jota toinen IDE ei tue on nähhtävissä erroreina ja plugin on nyt ajettavissa uudessa IDE:ssä kun painaa play painiketta olettaen että oikea RunConfiguration on pluginista tallennettu. http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
+
+### Pluginin riippuvuudet
+
+Pluginilla olevat riippuvuudet on nähtävissä ja konfiguroitavissa menemällä File valikkoon ja valitsemalla Project Structure. Tämän valikon vasemmalta kun valitsee Modules näkymän, josta valitsee tmc-plugin-intellij moduulin ja sen Dependencies välilehden avaamalla saa siis itse pluginin riippuvuudet näkyviin.
+
 ### Pluginin pakkaaminen deploymenttia varten
 
 Kun pluginin koodi on ladattu omalle koneelle ja käynnistetty IntelliJ:ssä niin että koodi kääntyy (ks. [README-tiedoston ohjeet](https://github.com/ohtu-intellij/tmc-intellij#setting-up-the-project-locally)), valitse `Build`-valikosta vaihtoehto `Prepare All Plugin Modules For Deployment`. Seuraavaksi IntelliJ antaa sinun valita halutut moduulit - näitä on vaan yksi (`tmc-plugin-intellij`), valitse tämä. 
 
 IntelliJ luo zip-tiedoston pluginista hakemiston `tmc-plugin-intellij` juureen. Tämä tiedosto on siis täysin valmis asennettavissa oleva plugin.
+
+
+### Eri projektien ajaminen
+
+Jotta erilaisia projekteja voi ajaa, täytyy luoda projektille omantyyppinen RunConfiguration. Asiasta tarkemmin http://www.jetbrains.org/intellij/sdk/docs/basics/run_configurations.html
 
 ### Tietojen persistointi:
 
