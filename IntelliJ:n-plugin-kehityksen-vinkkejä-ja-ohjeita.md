@@ -34,15 +34,10 @@ Tällä hetkellä pluginin versio on kolmessa paikassa tiedossa:
 - `tmc-plugin-intellij/resources/META-INF/plugin.xml`-tiedosto: Tänne laitetaan kaikki halutut pluginin IntelliJ:hin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne. Tiedostossa myös määritetään se, mitä käyttäjälle näkyy pluginin tiedoissa Jetbrainsin plugin-repositoriossa.
 - `out`-hakemisto: Tämä on gitissä ignoroitu, mutta paikallisesti jos projektin buildaa, tänne menee käännetty lähdekoodi.
 
-### plugin.xml-tiedosto ja sen rakenne
-Tänne laitetaan kaikki halutut pluginin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne.
-
-Tiedostossa myös määritetään se, mitä käyttäjälle näkyy kun pluginia ladataan tai sen tietoja katsotaan plugins-asetuksista.
-
 ### Muita tiedostoja
 Kannattaa huomata projektin juuressa oleva `prepare-build.sh`-tiedosto. Tämä on tosiaan seurausta siitä, että IntelliJ:n plugin-kehityksellä ei ole virallista tukea Mavenille, joten tämä (ainakin ymmärtääksemme) lataa IntelliJ:n lähdekoodin ja purkaa sen projektin `target`-hakemistoon, niin että Maven saa tarvittavat riippuvuudet.
 
-Tällä ei ole käytännössä muuten väliä kuin CI-palvelimen kannalta, ja tietysti mikäli halutaan suorittaa testit paikallisesti.
+Tällä ei ole käytännössä muuten väliä kuin CI-palvelimen kannalta, ja tietysti mikäli halutaan suorittaa testit paikallisesti komentorivin kautta Mavenilla.
 
 ### Projektin rakenne
 Projektin juuressa on hakemisto `tmc-plugin-intellij`, jossa on kaikki lähde- ja testikoodi sekä resurssihakemisto. IntelliJ:lle tämä on oma moduulinsa.
