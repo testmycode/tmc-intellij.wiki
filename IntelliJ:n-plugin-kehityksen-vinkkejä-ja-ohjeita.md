@@ -1,3 +1,9 @@
+### Pluginin pakkaaminen deploymenttia varten
+
+Kun pluginin koodi on ladattu omalle koneelle ja käynnistetty IntelliJ:ssä niin että koodi kääntyy (ks. [README-tiedoston ohjeet](https://github.com/ohtu-intellij/tmc-intellij#setting-up-the-project-locally)), valitse `Build`-valikosta vaihtoehto `Prepare All Plugin Modules For Deployment`. Seuraavaksi IntelliJ antaa sinun valita halutut moduulit - näitä on vaan yksi (`tmc-plugin-intellij`), valitse tämä. 
+
+IntelliJ luo zip-tiedoston pluginista hakemiston `tmc-plugin-intellij` juureen. Tämä tiedosto on siis täysin valmis asennettavissa oleva plugin.
+
 ### Tietojen persistointi:
 
 Tietojen persistointiin voi ottaa mallia esim. PersistentTmcSettings-luokasta.
@@ -19,16 +25,26 @@ Tällä hetkellä pluginin versio on kolmessa paikassa tiedossa:
 `pom.xml`-tiedosto
 `plugin.xml`-tiedosto (`tmc-plugin-intellij/resources/META-INF/`-hakemisto)
 
-`plugin.xml`-tiedostossa määritelty versio on se, mikä näkyy käyttäjälle. SettingsTmc:n on se, mikä lähetetään TMC:lle tehtäviä tehdessä. Ainakin nämä kaksi kannattaa pitää ajan tasalla.
+`plugin.xml`-tiedostossa määritelty versio on se, mikä näkyy käyttäjälle. `SettingsTmc`:n on se, mikä lähetetään TMC:lle tehtäviä tehdessä. Ainakin nämä kaksi kannattaa pitää ajan tasalla.
+
+### IntelliJ-spesifit tiedostot
+- `.idea`-hakemisto: Täällä on IntelliJ:n asetuksia yms. Mikäli projektiin lisätään mitään riippuvuuksia, niin ne myös lisätään .idea/libraries-hakemistoon automaattisesti.
+- `tmc-intellij.iml`-tiedosto: Tänne myös tulee riippuvuuksista tieto automaattisesti.
+- `tmc-plugin-intellij/tmc-plugin-intellij.iml`-tiedosto: Myös tänne tulee joistakin riippuvuuksista (`tmc-plugin-intellij`-moduulin tarvitsemat) tieto automaattisesti. Myös moduulin asetuksista (testihakemiston sijainti, lähdekoodi-hakemiston sijainti yms.) tulee hieman tietoa tänne.
+- `tmc-plugin-intellij/resources/META-INF/plugin.xml`-tiedosto: Tänne laitetaan kaikki halutut pluginin IntelliJ:hin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne. Tiedostossa myös määritetään se, mitä käyttäjälle näkyy pluginin tiedoissa Jetbrainsin plugin-repositoriossa.
+- `out`-hakemisto: Tämä on gitissä ignoroitu, mutta paikallisesti jos projektin buildaa, tänne menee käännetty lähdekoodi.
 
 ### plugin.xml-tiedosto ja sen rakenne
 Tänne laitetaan kaikki halutut pluginin lisäämät tapahtumat. Mikäli jotakin halutaan persistoida, niin myös nämä pitää määrittää tänne.
 
 Tiedostossa myös määritetään se, mitä käyttäjälle näkyy kun pluginia ladataan tai sen tietoja katsotaan plugins-asetuksista.
 
-### Projektikansion rakenne
-Projektin juuressa on perinteiset projektin tiedostot (.gitignoret, READMEt yms.), mutta näiden lisäksi on muutama IntelliJ:n oma juttu:
+### Muita tiedostoja
+Kannattaa huomata projektin juuressa oleva `prepare-build.sh`-tiedosto. Tämä on tosiaan seurausta siitä, että IntelliJ:n plugin-kehityksellä ei ole virallista tukea Mavenille, joten tämä (ainakin ymmärtääksemme) lataa IntelliJ:n lähdekoodin ja purkaa sen projektin `target`-hakemistoon, niin että Maven saa tarvittavat riippuvuudet.
 
-`out`-hakemisto: Tämä on gitissä ignoroitu, mutta paikallisesti jos projektin buildaa, tänne menee kompiloitu lähdekoodi.
+Tällä ei ole käytännössä muuten väliä kuin CI-palvelimen kannalta, ja tietysti mikäli halutaan suorittaa testit paikallisesti.
 
-`.idea`-hakemisto: Täällä on IntelliJ:n asetukset, plugin-projektin vaatimat riippuvuudet (jos Maveniin lisätään jotakin, niin IntelliJ lisää ne tänne automaattisesti).
+### Projektin rakenne
+Projektin juuressa on hakemisto `tmc-plugin-intellij`, jossa on kaikki lähde- ja testikoodi sekä resurssihakemisto. IntelliJ:lle tämä on oma moduulinsa.
+
+Muuten rakenteessa ei ole juuri mitään ihmeellisempiä.
