@@ -1,10 +1,12 @@
 ### Plugin muilla JetBrainsin IDE:illä
 
-Jotta samaa pluginia voi testata muilla IDE:illä, täytyy moduulin SDK asettaa siksi, jolle sitä halutaan siirtää. SDK:n muuttaminen tapahtuu menemällä File --> Project Structure --> Modules --> tmc-plugin-intellij --> Dependencies ja valitsemalla Module SDK kenttään oikea SDK. SDK valitaan luomalla uusi SDK new painikkeella ja sitten navigoimalla IDE:n asennuskansioon ja valitsemalla se. Tämän jälkeen kaikki toiminnallisuus jota toinen IDE ei tue on nähhtävissä erroreina ja plugin on nyt ajettavissa uudessa IDE:ssä kun painaa play painiketta olettaen että oikea RunConfiguration on pluginista tallennettu. http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
+Jotta samaa pluginia voi testata muilla IDE:illä, täytyy moduulin SDK asettaa siksi, jolle sitä halutaan siirtää. SDK:n muuttaminen tapahtuu menemällä `File` --> `Project Structure` --> `Modules` --> `tmc-plugin-intellij` --> `Dependencies` ja valitsemalla `Module SDK` kenttään oikea SDK. SDK valitaan luomalla uusi SDK `new`-painikkeella ja sitten navigoimalla IDE:n asennuskansioon ja valitsemalla se. Tämän jälkeen kaikki toiminnallisuus jota toinen IDE ei tue on nähtävissä erroreina ja plugin on nyt ajettavissa uudessa IDE:ssä kun painaa `play`-painiketta olettaen että oikea RunConfiguration on pluginista tallennettu. 
+
+Lisätietoa: http://www.jetbrains.org/intellij/sdk/docs/basics/getting_started/plugin_compatibility.html
 
 ### Pluginin riippuvuudet
 
-Pluginilla olevat riippuvuudet on nähtävissä ja konfiguroitavissa menemällä File valikkoon ja valitsemalla Project Structure. Tämän valikon vasemmalta kun valitsee Modules näkymän, josta valitsee tmc-plugin-intellij moduulin ja sen Dependencies välilehden avaamalla saa siis itse pluginin riippuvuudet näkyviin.
+Pluginilla olevat riippuvuudet on nähtävissä ja konfiguroitavissa menemällä `File`-valikkoon ja valitsemalla `Project Structure`. Tämän valikon vasemmalta kun valitsee `Modules`-näkymän, josta valitsee `tmc-plugin-intellij`-moduulin ja sen `Dependencies` välilehden avaamalla saa siis itse pluginin riippuvuudet näkyviin.
 
 ### Pluginin pakkaaminen deploymenttia varten
 
